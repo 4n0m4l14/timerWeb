@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #0a0a0a;
+    --led-off: #200000;
+    --led-on: #ff0000;
+    --led-glow: rgba(255, 0, 0, 0.5);
+    --accent: #444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    margin-bottom: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--led-on);
+    text-shadow: 0 0 10px var(--led-glow);
+}
+
+/* Radio Buttons */
+.modes {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.mode-option:hover {
+    transform: translateY(-2px);
+}
+
+.mode-option input[type="radio"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    outline: none;
+    transition: 0.2s;
+    position: relative;
+}
+
+.mode-option input[type="radio"]:checked {
+    border-color: var(--led-on);
+    background-color: var(--led-on);
+    box-shadow: 0 0 10px var(--led-on);
+}
+
+/* Display */
+.display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 2rem;
+    background: #000;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.digit-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.separator {
+    font-size: 8rem;
+    color: var(--led-on);
+    align-self: center;
+    margin-top: -20px;
+    text-shadow: 0 0 15px var(--led-on);
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; text-shadow: 0 0 25px var(--led-on); }
+}
+
+/* 7-Segment SVG */
+.seven-seg {
+    width: 160px;
+    height: 280px;
+}
+
+.seg {
+    fill: var(--led-off);
+    transition: fill 0.1s, filter 0.1s;
+}
+
+.seg.on {
+    fill: var(--led-on);
+    filter: drop-shadow(0 0 5px var(--led-on));
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+button {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+}
+
+.btn-start:hover {
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+    transform: scale(1.05);
+}
+
+.btn-stop {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.btn-stop:hover {
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    transform: scale(1.05);
+}
+
+.btn-reset {
+    background: #333;
+    color: white;
+}
+
+.btn-reset:hover {
+    background: #444;
+}
+
+/* Modal/Overlay for initial countdown */
+#countdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#countdown-text {
+    font-size: 24rem;
+    color: var(--led-on);
+    text-shadow: 0 0 40px var(--led-on);
+    font-weight: 900;
+}
+
+/* Input for countdown */
+.time-input {
+    margin-bottom: 2rem;
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: white;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    width: 100px;
+    text-align: center;
+}
+
+.time-input:focus {
+    border-color: var(--led-on);
+    outline: none;
+}

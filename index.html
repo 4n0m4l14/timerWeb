@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LED Timer - Antigravity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>LED TIMER</h1>
+
+        <div class="modes">
+            <label class="mode-option">
+                <input type="radio" name="timer-mode" value="count-up">
+                <span>Count Up</span>
+            </label>
+            <label class="mode-option">
+                <input type="radio" name="timer-mode" value="count-down">
+                <span>Count Down</span>
+            </label>
+            <label class="mode-option" checked>
+                <input type="radio" name="timer-mode" value="chronometer" checked>
+                <span>Chronometer</span>
+            </label>
+        </div>
+
+        <div id="input-section" style="display: none;">
+            <input type="number" id="target-time" class="time-input" placeholder="Segundos" min="1" value="10">
+        </div>
+
+        <div class="display">
+            <!-- Minutes -->
+            <div class="digit-group">
+                <div id="m1" class="digit"></div>
+                <div id="m2" class="digit"></div>
+            </div>
+            
+            <div class="separator">:</div>
+
+            <!-- Seconds -->
+            <div class="digit-group">
+                <div id="s1" class="digit"></div>
+                <div id="s2" class="digit"></div>
+            </div>
+
+            <div class="separator">:</div>
+
+            <!-- Milliseconds / Centiseconds -->
+            <div class="digit-group">
+                <div id="ms1" class="digit"></div>
+                <div id="ms2" class="digit"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btn-start" class="btn-start">Start</button>
+            <button id="btn-stop" class="btn-stop">Stop</button>
+            <button id="btn-reset" class="btn-reset">Reset</button>
+        </div>
+    </div>
+
+    <div id="countdown-overlay">
+        <div id="countdown-text">3</div>
+    </div>
+
+    <!-- Template for 7-segment digit -->
+    <template id="digit-template">
+        <svg viewBox="0 0 100 180" class="seven-seg">
+            <!-- Segment A (Top) -->
+            <polygon class="seg seg-a" points="20,10 80,10 70,20 30,20" />
+            <!-- Segment F (Top-Left) -->
+            <polygon class="seg seg-f" points="10,20 20,30 20,80 10,90" />
+            <!-- Segment B (Top-Right) -->
+            <polygon class="seg seg-b" points="80,30 90,20 90,90 80,80" />
+            <!-- Segment G (Middle) -->
+            <polygon class="seg seg-g" points="20,85 30,80 70,80 80,85 70,90 30,90" />
+            <!-- Segment E (Bottom-Left) -->
+            <polygon class="seg seg-e" points="10,100 20,110 20,160 10,170" />
+            <!-- Segment C (Bottom-Right) -->
+            <polygon class="seg seg-c" points="80,110 90,100 90,170 80,160" />
+            <!-- Segment D (Bottom) -->
+            <polygon class="seg seg-d" points="30,160 70,160 80,170 20,170" />
+        </svg>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
